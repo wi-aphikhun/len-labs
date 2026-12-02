@@ -1,22 +1,40 @@
-// Thai / English switch: every translatable element carries data-th and data-en.
-const button = document.getElementById('lang');
+const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function stored() {
-  try { return localStorage.getItem('lang'); } catch { return null; }
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
 }
 
-function show(lang) {
-  document.documentElement.lang = lang;
-  for (const el of document.querySelectorAll('[data-th]')) {
-    el.textContent = el.dataset[lang];
-  }
+// Pinned section: publishes how far it has been scrolled (0 to 1); dial.js turns the knob with it.
+const pin = document.getElementById('pin');
+const view = pin.firstElementChild;
+let queued = false;
+
+function turn() {
+  queued = false;
+  const travel = pin.offsetHeight - view.offsetHeight;
+  const top = parseFloat(getComputedStyle(view).top) || 0;
+  const done = travel > 0 && !still.matches
+    ? Math.min(1, Math.max(0, (top - pin.getBoundingClientRect().top) / travel))
+    : 0;
+  pin.dataset.progress = done;
+  pin.dispatchEvent(new Event('progress'));
 }
 
-button.addEventListener('click', () => {
-  const next = document.documentElement.lang === 'th' ? 'en' : 'th';
-  show(next);
-  try { localStorage.setItem('lang', next); } catch { /* private mode: the choice just is not kept */ }
-});
+function queue() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(turn);
+}
 
-const saved = stored();
-show(saved === 'th' || saved === 'en' ? saved : (navigator.language.startsWith('th') ? 'th' : 'en'));
+addEventListener('scroll', queue, { passive: true });
+addEventListener('resize', queue);
+still.addEventListener('change', queue);
+turn();

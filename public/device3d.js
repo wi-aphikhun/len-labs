@@ -71,7 +71,7 @@ function roundedRect(w, h, r) {
   return s;
 }
 
-function buildModel(screenMat) {
+export function buildModel(screenMat) {
   const red = new THREE.MeshPhysicalMaterial({ color: 0xc4121b, metalness: 0.85, roughness: 0.42 });
   const black = new THREE.MeshPhysicalMaterial({ color: 0x141417, metalness: 0.5, roughness: 0.5 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.8 });
@@ -89,7 +89,9 @@ function buildModel(screenMat) {
   // seam between the back body and the knob ring
   m.add(new THREE.Mesh(lathe([[28.7, SEAM + 0.15], [28.2, SEAM + 0.2], [28.2, SEAM + 0.55], [29, KNOB_FROM]]), dark));
   // knob ring with flutes, then the front chamfer and the flat bezel round the glass
-  m.add(new THREE.Mesh(knobGeometry(), red));
+  const ring = new THREE.Mesh(knobGeometry(), red);
+  ring.name = 'knob';
+  m.add(ring);
   m.add(new THREE.Mesh(lathe([[29, KNOB_TO], [28.85, FRONT - 0.55], [28.45, FRONT - 0.15], [27.9, FRONT], [BEZEL_IN + 0.2, FRONT],
     [BEZEL_IN, FRONT - 0.2], [BEZEL_IN, FRONT - 0.45]]), red));
   // black glass, the screen under it
@@ -137,6 +139,18 @@ function buildModel(screenMat) {
   return m;
 }
 
+export function addLights(renderer, scene) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(-60, 90, 120);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+  rim.position.set(120, 40, -40);
+  scene.add(rim);
+}
+
 // still = { screen, yaw, pitch }: draw one picture and stop (tools/web/cards.sh renders the feature cards with it).
 export function mount(host, { base = '', still = null } = {}) {
   let renderer;
@@ -152,15 +166,7 @@ export function mount(host, { base = '', still = null } = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xffffff);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
-  key.position.set(-60, 90, 120);
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.8);
-  rim.position.set(120, 40, -40);
-  scene.add(rim);
+  addLights(renderer, scene);
 
   const loader = new THREE.TextureLoader();
   const textures = SCREENS.map(n => {

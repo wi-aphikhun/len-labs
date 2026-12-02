@@ -1,0 +1,2 @@
+Nunito, Copyright the Nunito Project Authors, SIL Open Font License 1.1: https://openfontlicense.org
+Source: https://github.com/google/fonts/tree/main/ofl/nunito
