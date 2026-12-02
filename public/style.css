@@ -1,4 +1,7 @@
 @font-face { font-family: Nunito; src: url(vendor/Nunito.ttf) format("truetype"); font-weight: 200 1000; font-display: swap; }
+/* Thai letters only (not the baht sign): Latin text and figures keep their own fonts */
+@font-face { font-family: "Anuphan TH"; src: url(vendor/Anuphan.ttf) format("truetype"); font-weight: 100 700; font-display: swap; unicode-range: U+0E01-0E3A, U+0E40-0E5B; }
+@font-face { font-family: "Mitr TH"; src: url(vendor/Mitr-SemiBold.ttf) format("truetype"); font-weight: 500 900; font-display: swap; unicode-range: U+0E01-0E3A, U+0E40-0E5B; }
 :root {
   --ink: #1d1d1f;
   --grey: #6e6e73;
@@ -7,14 +10,14 @@
   --e-blue: #1f6fc0;
   --screen: #101010;
   --nav-h: 52px;
-  --round: Nunito, ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+  --round: "Mitr TH", Nunito, ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   background: #fff;
   color: var(--ink);
-  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+  font: 17px/1.5 "Anuphan TH", -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -38,6 +41,9 @@ h3 { font-family: var(--round); font-size: 24px; font-weight: 700; letter-spacin
 .nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e8e8ed; }
 .nav .wrap { height: var(--nav-h); display: flex; align-items: center; gap: 24px; }
 .nav ul { display: flex; gap: 28px; margin-left: auto; font-size: 14px; }
+.lang { display: inline-flex; gap: 2px; background: var(--band); border: 0; border-radius: 999px; padding: 3px; font: inherit; font-size: 12px; font-weight: 600; line-height: 20px; cursor: pointer; }
+.lang span { border-radius: 999px; padding: 0 9px; color: var(--grey); }
+.lang span.on { background: var(--ink); color: #fff; }
 .nav a:not(.pill):hover { color: var(--accent); }
 .logo svg { width: 46px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .logo .mark { stroke: var(--e-blue); }
@@ -136,4 +142,13 @@ details p { color: var(--grey); padding-bottom: 18px; }
   .pin { height: auto; }
   .pin-view { position: static; height: auto; padding-top: 96px; padding-bottom: 96px; }
   .hint { display: none; }
+}
+
+/* Thai needs room for its upper and lower marks, and no tightened letters */
+:lang(th) h1, :lang(th) h2, :lang(th) h3 { letter-spacing: 0; line-height: 1.35; }
+
+/* narrow phones: the section links are in the footer */
+@media (max-width: 479px) {
+  .nav ul { display: none; }
+  .lang { margin-left: auto; }
 }

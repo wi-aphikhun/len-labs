@@ -1,3 +1,26 @@
+// Thai / English switch: translatable elements carry data-th; their English text is the one in the page.
+const langButton = document.getElementById('lang');
+const words = [...document.querySelectorAll('[data-th]')];
+for (const el of words) el.dataset.en = el.textContent;
+
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  for (const el of words) el.textContent = el.dataset[lang].replaceAll('&nbsp;', '\u00a0');
+  // the switch shows both languages, the current one filled in
+  for (const part of langButton.children) part.classList.toggle('on', part.dataset.lang === lang);
+  langButton.setAttribute('aria-label', lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย');
+}
+
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch { /* private mode */ }
+setLanguage(saved === 'th' || saved === 'en' ? saved : (navigator.language.startsWith('th') ? 'th' : 'en'));
+
+langButton.addEventListener('click', () => {
+  const next = document.documentElement.lang === 'th' ? 'en' : 'th';
+  setLanguage(next);
+  try { localStorage.setItem('lang', next); } catch { /* the choice just is not kept */ }
+});
+
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if ('IntersectionObserver' in window) {
