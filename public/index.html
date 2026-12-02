@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEN — Tabletop Counter</title>
+<meta name="description" content="ตัวนับแต้มและพลังชีวิตสำหรับเกมการ์ด จอกลมสัมผัส มีลูกบิด เร็ว ๆ นี้ / A tabletop score and life counter with a round touch screen and a knob. Coming soon.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="device3d.js" type="module"></script>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="logo" href="#top" aria-label="LEN">
+    <svg viewBox="66 120 228 120" aria-hidden="true">
+      <path class="ink" d="M76 132V228H118"/>
+      <path class="blue" d="M196 132H152V228H196M152 180H186" transform="rotate(-14 174 180)"/>
+      <path class="ink" d="M230 228V132L284 228V132"/>
+    </svg>
+  </a>
+  <button class="lang" type="button" id="lang" data-th="EN" data-en="ไทย">EN</button>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow" data-th="เร็ว ๆ นี้" data-en="Coming soon">เร็ว ๆ นี้</p>
+      <h1 data-th="นับแต้มกลางโต๊ะ ด้วยลูกบิดอันเดียว" data-en="Keep score in the middle of the table, with one knob">นับแต้มกลางโต๊ะ ด้วยลูกบิดอันเดียว</h1>
+      <p class="lead" data-th="ตัวนับพลังชีวิตและคะแนนสำหรับเกมการ์ด จอกลมสัมผัสได้ ตัวเลขของทุกคนหันเข้าหาที่นั่งของตัวเอง" data-en="A life and score counter for card games. A round touch screen, where every player's number faces their own seat.">ตัวนับพลังชีวิตและคะแนนสำหรับเกมการ์ด จอกลมสัมผัสได้ ตัวเลขของทุกคนหันเข้าหาที่นั่งของตัวเอง</p>
+      <button class="buy" type="button" disabled data-th="สั่งซื้อ — เร็ว ๆ นี้" data-en="Order — coming soon">สั่งซื้อ — เร็ว ๆ นี้</button>
+    </div>
+    <figure class="device">
+      <div class="d3" id="device3d" tabindex="0" role="img" aria-label="3D model of the red counter: press and hold, then drag to turn it, or use the arrow keys">
+        <img class="d3-fallback" src="img/hero.webp" width="671" height="671" alt="The red counter with a four player table on its screen">
+      </div>
+      <figcaption class="d3-hint" data-th="กดค้างแล้วลากเพื่อหมุนดูรอบตัวเครื่อง" data-en="Press and hold, then drag to turn it around">กดค้างแล้วลากเพื่อหมุนดูรอบตัวเครื่อง</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap features">
+    <article>
+      <img src="img/six.webp" width="360" height="360" loading="lazy" alt="Six player table">
+      <h2 data-th="สูงสุด 6 คน" data-en="Up to 6 players">สูงสุด 6 คน</h2>
+      <p data-th="แตะที่นั่งเพื่อเลือกผู้เล่น แล้วหมุนลูกบิดเพื่อเพิ่มหรือลด" data-en="Tap a seat to pick a player, then turn the knob to add or take away.">แตะที่นั่งเพื่อเลือกผู้เล่น แล้วหมุนลูกบิดเพื่อเพิ่มหรือลด</p>
+    </article>
+    <article>
+      <img src="img/damage.webp" width="360" height="360" loading="lazy" alt="Commander damage page">
+      <h2 data-th="ดาเมจและสถานะ" data-en="Damage and counters">ดาเมจและสถานะ</h2>
+      <p data-th="จดดาเมจจากคอมมานเดอร์แยกตามผู้เล่น พร้อมพิษและเคาน์เตอร์อื่น ๆ" data-en="Commander damage tracked per opponent, plus poison and other counters.">จดดาเมจจากคอมมานเดอร์แยกตามผู้เล่น พร้อมพิษและเคาน์เตอร์อื่น ๆ</p>
+    </article>
+    <article>
+      <img src="img/role.webp" width="360" height="360" loading="lazy" alt="A secret role card">
+      <h2 data-th="แจกบทบาทลับ" data-en="Secret roles">แจกบทบาทลับ</h2>
+      <p data-th="โหมด Kingdom 5–6 คน แจกการ์ดบทบาทคว่ำหน้าบนจอ ไม่ต้องพกการ์ดเพิ่ม" data-en="Kingdom mode for 5–6 players deals face-down role cards on screen. No extra cards to carry.">โหมด Kingdom 5–6 คน แจกการ์ดบทบาทคว่ำหน้าบนจอ ไม่ต้องพกการ์ดเพิ่ม</p>
+    </article>
+    <article>
+      <img src="img/dice.webp" width="360" height="360" loading="lazy" alt="Dice roller with d4 to d100">
+      <h2 data-th="ลูกเต๋าในตัว" data-en="Built-in dice">ลูกเต๋าในตัว</h2>
+      <p data-th="ทอยได้ตั้งแต่ d4 ถึง d100" data-en="Roll anything from d4 to d100.">ทอยได้ตั้งแต่ d4 ถึง d100</p>
+    </article>
+  </section>
+
+  <section class="wrap more">
+    <h2 data-th="ใช้ได้กับเกมที่คุณเล่น" data-en="Ready for the games you play">ใช้ได้กับเกมที่คุณเล่น</h2>
+    <ul class="games">
+      <li>Magic: The Gathering</li>
+      <li>Commander</li>
+      <li>Kingdom</li>
+      <li>Riftbound</li>
+      <li>Disney Lorcana</li>
+      <li>Plakoro</li>
+    </ul>
+    <p data-th="มีสั่นตอบสนองตอนหมุน ปรับความสว่างได้ และอัปเดตซอฟต์แวร์ผ่าน Wi-Fi ได้จากตัวเครื่อง" data-en="Haptic ticks as you turn, adjustable brightness, and software updates over Wi-Fi from the device itself.">มีสั่นตอบสนองตอนหมุน ปรับความสว่างได้ และอัปเดตซอฟต์แวร์ผ่าน Wi-Fi ได้จากตัวเครื่อง</p>
+    <button class="buy" type="button" disabled data-th="สั่งซื้อ — เร็ว ๆ นี้" data-en="Order — coming soon">สั่งซื้อ — เร็ว ๆ นี้</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© LEN LABS</p>
+  <p data-th="ชื่อเกมและเครื่องหมายการค้าเป็นของเจ้าของแต่ละราย LEN ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจากเจ้าของเกมเหล่านั้น ภาพหน้าจออาจเปลี่ยนแปลงได้" data-en="Game names and trademarks belong to their owners. LEN is not affiliated with or endorsed by them. Screens are subject to change.">ชื่อเกมและเครื่องหมายการค้าเป็นของเจ้าของแต่ละราย LEN ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจากเจ้าของเกมเหล่านั้น ภาพหน้าจออาจเปลี่ยนแปลงได้</p>
+</footer>
+
+</body>
+</html>

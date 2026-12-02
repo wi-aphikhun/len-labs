@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body, #c { margin: 0; width: 100%; height: 100%; background: #fff; overflow: hidden; }</style>
+</head>
+<body>
+<div id="c"></div>
+<script type="module">
+  // One feature-card picture: card.html?screen=six. Served from the website folder (see cards.sh).
+  import { mount } from '../public/device3d.js';
+  const q = new URLSearchParams(location.search);
+  mount(document.getElementById('c'), {
+    base: '../public/',
+    still: { screen: q.get('screen') || 'table', yaw: +(q.get('yaw') || 0), pitch: +(q.get('pitch') || 0) },
+  });
+</script>
+</body>
+</html>
