@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LEN Counter — Tabletop life and score counter</title>
-<meta name="description" content="A life and score counter for card games, with a round touch screen and a knob.">
+<title>LEN Counter — ตัวนับแต้มและพลังชีวิตสำหรับเกมการ์ด</title>
+<meta name="description" content="ตัวนับแต้มและพลังชีวิตสำหรับเกมการ์ด จอกลมสัมผัสได้ พร้อมลูกบิด">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -24,100 +24,100 @@
       </svg>
     </a>
     <ul>
-      <li><a href="#features" data-th="ฟีเจอร์">Features</a></li>
-      <li><a href="#games" data-th="เกม">Games</a></li>
-      <li><a href="#specs" data-th="สเปก">Specs</a></li>
+      <li><a href="#features" data-en="Features">ฟีเจอร์</a></li>
+      <li><a href="#games" data-en="Games">เกม</a></li>
+      <li><a href="#specs" data-en="Specs">สเปก</a></li>
     </ul>
-    <button class="lang" type="button" id="lang" aria-label="เปลี่ยนเป็นภาษาไทย"><span data-lang="th">TH</span><span data-lang="en">EN</span></button>
-    <a class="pill small" href="#buy" data-th="ซื้อ">Buy</a>
+    <button class="lang" type="button" id="lang" aria-label="Switch to English"><span class="on" data-lang="th">TH</span><span data-lang="en">EN</span></button>
+    <a class="pill small" href="#buy" data-en="Buy">ซื้อ</a>
   </div>
 </nav>
 
 <main id="top">
   <section class="hero wrap center">
     <h1 aria-label="LEN Counter"><span class="word" aria-hidden="true"><svg viewBox="66 120 228 120"><path d="M76 132V228H118"/><path class="mark" d="M196 132H152V228H196M152 180H186" transform="rotate(-14 174 180)"/><path d="M230 228V132L284 228V132"/></svg></span> <span aria-hidden="true">Counter</span></h1>
-    <p class="tagline" data-th="ลูกบิดเดียว นับได้ทุกคน">One knob. Every life total.</p>
+    <p class="tagline" data-en="One knob. Every life total.">ลูกบิดเดียว นับได้ทุกคน</p>
     <p class="actions">
-      <a class="pill" href="#buy" data-th="ซื้อ">Buy</a>
-      <a class="pill ghost" href="#features" data-th="ดูเพิ่มเติม">Learn more</a>
+      <a class="pill" href="#buy" data-en="Buy">ซื้อ</a>
+      <a class="pill ghost" href="#features" data-en="Learn more">ดูเพิ่มเติม</a>
     </p>
     <figure class="device">
       <div class="d3" id="device3d" tabindex="0" role="img" aria-label="3D model of the red counter: press and hold, then drag to turn it, or use the arrow keys">
         <img class="d3-fallback" src="img/hero.webp" width="611" height="611" alt="The LEN counter with a red knob, showing a four player game">
       </div>
-      <figcaption data-th="กดค้างแล้วลากเพื่อหมุนดูรอบตัวเครื่อง">Press and hold, then drag to turn it around</figcaption>
+      <figcaption data-en="Press and hold, then drag to turn it around">กดค้างแล้วลากเพื่อหมุนดูรอบตัวเครื่อง</figcaption>
     </figure>
   </section>
 
   <section class="band" id="features">
     <div class="pin" id="pin">
       <div class="pin-view wrap center">
-        <h2 class="reveal" data-th="หมุน แตะ จบ">Turn. Tap. Done.</h2>
-        <p class="sub reveal" data-th="แตะเพื่อเลือกผู้เล่น แล้วหมุนลูกบิดเพื่อเพิ่มหรือลดพลังชีวิต">Tap a player to select them. Turn the knob to change their life.</p>
+        <h2 class="reveal" data-en="Turn. Tap. Done.">หมุน แตะ จบ</h2>
+        <p class="sub reveal" data-en="Tap a player to select them. Turn the knob to change their life.">แตะเพื่อเลือกผู้เล่น แล้วหมุนลูกบิดเพื่อเพิ่มหรือลดพลังชีวิต</p>
         <div class="dial" id="dial" role="img" aria-label="The counter: turning its knob changes player one's life">
           <img src="img/screen/table.png" width="1080" height="1080" alt="">
         </div>
-        <p class="hint" data-th="เลื่อนหน้าจอเพื่อหมุนลูกบิด">Scroll to turn the knob</p>
+        <p class="hint" data-en="Scroll to turn the knob">เลื่อนหน้าจอเพื่อหมุนลูกบิด</p>
       </div>
     </div>
   </section>
 
   <section class="block wrap center">
-    <h2 class="reveal" data-th="ทำมาเพื่อวางกลางโต๊ะ">Made for the table.</h2>
-    <p class="sub reveal" data-th="วางไว้ตรงกลาง ตัวเลขของทุกคนหันเข้าหาที่นั่งของตัวเอง">Put it in the middle. Every player's number faces their own seat.</p>
+    <h2 class="reveal" data-en="Made for the table.">ทำมาเพื่อวางกลางโต๊ะ</h2>
+    <p class="sub reveal" data-en="Put it in the middle. Every player's number faces their own seat.">วางไว้ตรงกลาง ตัวเลขของทุกคนหันเข้าหาที่นั่งของตัวเอง</p>
     <img class="shot reveal" src="img/screen/six.png" width="1080" height="1080" loading="lazy" alt="Six player table, each number turned toward its seat">
     <div class="pair">
       <figure class="reveal">
         <img src="img/screen/damage.png" width="1080" height="1080" loading="lazy" alt="Commander damage page">
-        <figcaption data-th="จดดาเมจจากคอมมานเดอร์แยกตามผู้เล่น">Commander damage, tracked per opponent.</figcaption>
+        <figcaption data-en="Commander damage, tracked per opponent.">จดดาเมจจากคอมมานเดอร์แยกตามผู้เล่น</figcaption>
       </figure>
       <figure class="reveal">
         <img src="img/screen/role.png" width="1080" height="1080" loading="lazy" alt="A secret role card">
-        <figcaption data-th="โหมด Kingdom แจกบทบาทลับบนจอ">Secret roles for Kingdom, dealt on screen.</figcaption>
+        <figcaption data-en="Secret roles for Kingdom, dealt on screen.">โหมด Kingdom แจกบทบาทลับบนจอ</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="band block" id="games">
     <div class="wrap center">
-      <h2 class="reveal" data-th="เกมของคุณ พร้อมเล่น">Your games. Ready.</h2>
-      <p class="sub reveal" data-th="เลือกเกม แล้วเครื่องตั้งแต้มเริ่มต้นให้เอง">Pick a game and the starting numbers are set for you.</p>
+      <h2 class="reveal" data-en="Your games. Ready.">เกมของคุณ พร้อมเล่น</h2>
+      <p class="sub reveal" data-en="Pick a game and the starting numbers are set for you.">เลือกเกม แล้วเครื่องตั้งแต้มเริ่มต้นให้เอง</p>
       <ul class="bento">
-        <li class="reveal"><img src="img/screen/mtg.png" width="1080" height="1080" loading="lazy" alt="Two player game of Magic"><h3>Magic: The Gathering</h3><p data-th="พลังชีวิต 20 พร้อมพิษและเคาน์เตอร์อื่น ๆ">20 life. Poison and other counters.</p></li>
-        <li class="reveal"><img src="img/screen/table.png" width="1080" height="1080" loading="lazy" alt="Four player Commander table"><h3>Commander</h3><p data-th="พลังชีวิต 40 สูงสุด 6 คน">40 life, up to 6 players.</p></li>
-        <li class="reveal"><img src="img/screen/role.png" width="1080" height="1080" loading="lazy" alt="A Kingdom role card"><h3>Kingdom</h3><p data-th="บทบาทลับ สำหรับ 5–6 คน">Secret roles for 5 or 6 players.</p></li>
-        <li class="reveal"><img src="img/screen/riftbound.png" width="1080" height="1080" loading="lazy" alt="Two player Riftbound score"><h3>Riftbound</h3><p data-th="ถึง 8 แต้มก่อนชนะ">First to 8 points.</p></li>
-        <li class="reveal"><img src="img/screen/lorcana.png" width="1080" height="1080" loading="lazy" alt="Two player Lorcana score"><h3>Lorcana</h3><p data-th="ถึง 20 lore ก่อนชนะ">First to 20 lore.</p></li>
-        <li class="reveal"><img src="img/screen/plakoro.png" width="1080" height="1080" loading="lazy" alt="Two player Plakoro HP"><h3>Plakoro</h3><p data-th="HP 120 ปรับทีละ 10">120 HP, in steps of 10.</p></li>
-        <li class="reveal"><img src="img/screen/dice.png" width="1080" height="1080" loading="lazy" alt="Dice screen"><h3 data-th="ลูกเต๋า">Dice</h3><p data-th="ทอยได้ตั้งแต่ d4 ถึง d100">Roll anything from d4 to d100.</p></li>
+        <li class="reveal"><img src="img/screen/mtg.png" width="1080" height="1080" loading="lazy" alt="Two player game of Magic"><h3>Magic: The Gathering</h3><p data-en="20 life. Poison and other counters.">พลังชีวิต 20 พร้อมพิษและเคาน์เตอร์อื่น ๆ</p></li>
+        <li class="reveal"><img src="img/screen/table.png" width="1080" height="1080" loading="lazy" alt="Four player Commander table"><h3>Commander</h3><p data-en="40 life, up to 6 players.">พลังชีวิต 40 สูงสุด 6 คน</p></li>
+        <li class="reveal"><img src="img/screen/role.png" width="1080" height="1080" loading="lazy" alt="A Kingdom role card"><h3>Kingdom</h3><p data-en="Secret roles for 5 or 6 players.">บทบาทลับ สำหรับ 5–6 คน</p></li>
+        <li class="reveal"><img src="img/screen/riftbound.png" width="1080" height="1080" loading="lazy" alt="Two player Riftbound score"><h3>Riftbound</h3><p data-en="First to 8 points.">ถึง 8 แต้มก่อนชนะ</p></li>
+        <li class="reveal"><img src="img/screen/lorcana.png" width="1080" height="1080" loading="lazy" alt="Two player Lorcana score"><h3>Lorcana</h3><p data-en="First to 20 lore.">ถึง 20 lore ก่อนชนะ</p></li>
+        <li class="reveal"><img src="img/screen/plakoro.png" width="1080" height="1080" loading="lazy" alt="Two player Plakoro HP"><h3>Plakoro</h3><p data-en="120 HP, in steps of 10.">HP 120 ปรับทีละ 10</p></li>
+        <li class="reveal"><img src="img/screen/dice.png" width="1080" height="1080" loading="lazy" alt="Dice screen"><h3 data-en="Dice">ลูกเต๋า</h3><p data-en="Roll anything from d4 to d100.">ทอยได้ตั้งแต่ d4 ถึง d100</p></li>
       </ul>
     </div>
   </section>
 
   <section class="block wrap center">
-    <h2 class="reveal" data-th="อัปเดตผ่าน Wi-Fi">Updates over Wi-Fi.</h2>
-    <p class="sub reveal" data-th="ลงซอฟต์แวร์ใหม่ได้จากตัวเครื่อง ไม่ต้องใช้สายหรือคอมพิวเตอร์">New software installs from the device itself. No cable, no computer.</p>
+    <h2 class="reveal" data-en="Updates over Wi-Fi.">อัปเดตผ่าน Wi-Fi</h2>
+    <p class="sub reveal" data-en="New software installs from the device itself. No cable, no computer.">ลงซอฟต์แวร์ใหม่ได้จากตัวเครื่อง ไม่ต้องใช้สายหรือคอมพิวเตอร์</p>
     <ol class="steps">
-      <li class="reveal"><span>1</span><h3 data-th="เชื่อมต่อ">Connect</h3><p data-th="ตั้งค่า Wi-Fi จากมือถือ">Set up Wi-Fi from your phone.</p></li>
-      <li class="reveal"><span>2</span><h3 data-th="ตรวจสอบ">Check</h3><p data-th="เครื่องค้นหาเวอร์ชันใหม่">The counter looks for a new version.</p></li>
-      <li class="reveal"><span>3</span><h3 data-th="ติดตั้ง">Install</h3><p data-th="กดยืนยันบนจอ แล้วเครื่องจะรีสตาร์ต">Confirm on the screen and it restarts.</p></li>
+      <li class="reveal"><span>1</span><h3 data-en="Connect">เชื่อมต่อ</h3><p data-en="Set up Wi-Fi from your phone.">ตั้งค่า Wi-Fi จากมือถือ</p></li>
+      <li class="reveal"><span>2</span><h3 data-en="Check">ตรวจสอบ</h3><p data-en="The counter looks for a new version.">เครื่องค้นหาเวอร์ชันใหม่</p></li>
+      <li class="reveal"><span>3</span><h3 data-en="Install">ติดตั้ง</h3><p data-en="Confirm on the screen and it restarts.">กดยืนยันบนจอ แล้วเครื่องจะรีสตาร์ต</p></li>
     </ol>
   </section>
 
   <section class="band block" id="specs">
     <div class="wrap narrow">
-      <h2 class="center reveal" data-th="สเปก">Specs</h2>
+      <h2 class="center reveal" data-en="Specs">สเปก</h2>
       <table class="reveal">
         <tbody>
-          <tr><th scope="row" data-th="จอแสดงผล">Display</th><td data-th="จอกลม IPS 1.8 นิ้ว 360&nbsp;×&nbsp;360 สัมผัสได้">1.8-inch round IPS, 360&nbsp;×&nbsp;360, touch</td></tr>
-          <tr><th scope="row" data-th="การควบคุม">Controls</th><td data-th="ลูกบิดหมุนและจอสัมผัส">Rotary knob and touch screen</td></tr>
-          <tr><th scope="row" data-th="การตอบสนอง">Feedback</th><td data-th="สั่นตอบสนองตอนหมุน">Haptic ticks</td></tr>
-          <tr><th scope="row" data-th="ผู้เล่น">Players</th><td data-th="สูงสุด 6 คน">Up to 6</td></tr>
-          <tr><th scope="row" data-th="ตัวเครื่อง">Case</th><td data-th="โลหะกลึง CNC">CNC-machined metal</td></tr>
-          <tr><th scope="row" data-th="แบตเตอรี่">Battery</th><td data-th="ลิเธียม 800 mAh ในตัว">800 mAh lithium, built in</td></tr>
-          <tr><th scope="row" data-th="การชาร์จ">Charging</th><td>USB-C</td></tr>
-          <tr><th scope="row" data-th="ไร้สาย">Wireless</th><td data-th="Wi-Fi 2.4 GHz สำหรับอัปเดต">2.4 GHz Wi-Fi, for updates</td></tr>
-          <tr><th scope="row" data-th="ในกล่อง">In the box</th><td data-th="ตัวเครื่อง LEN Counter และกล่องพลาสติก">LEN Counter and a plastic box</td></tr>
+          <tr><th scope="row" data-en="Display">จอแสดงผล</th><td data-en="1.8-inch round IPS, 360&nbsp;×&nbsp;360, touch">จอกลม IPS 1.8 นิ้ว 360&nbsp;×&nbsp;360 สัมผัสได้</td></tr>
+          <tr><th scope="row" data-en="Controls">การควบคุม</th><td data-en="Rotary knob and touch screen">ลูกบิดหมุนและจอสัมผัส</td></tr>
+          <tr><th scope="row" data-en="Feedback">การตอบสนอง</th><td data-en="Haptic ticks">สั่นตอบสนองตอนหมุน</td></tr>
+          <tr><th scope="row" data-en="Players">ผู้เล่น</th><td data-en="Up to 6">สูงสุด 6 คน</td></tr>
+          <tr><th scope="row" data-en="Case">ตัวเครื่อง</th><td data-en="CNC-machined metal">โลหะกลึง CNC</td></tr>
+          <tr><th scope="row" data-en="Battery">แบตเตอรี่</th><td data-en="800 mAh lithium, built in">ลิเธียม 800 mAh ในตัว</td></tr>
+          <tr><th scope="row" data-en="Charging">การชาร์จ</th><td>USB-C</td></tr>
+          <tr><th scope="row" data-en="Wireless">ไร้สาย</th><td data-en="2.4 GHz Wi-Fi, for updates">Wi-Fi 2.4 GHz สำหรับอัปเดต</td></tr>
+          <tr><th scope="row" data-en="In the box">ในกล่อง</th><td data-en="LEN Counter and a plastic box">ตัวเครื่อง LEN Counter และกล่องพลาสติก</td></tr>
         </tbody>
       </table>
     </div>
@@ -126,16 +126,16 @@
   <section class="block wrap center" id="buy">
     <h2 class="reveal" aria-label="LEN Counter"><span class="word" aria-hidden="true"><svg viewBox="66 120 228 120"><path d="M76 132V228H118"/><path class="mark" d="M196 132H152V228H196M152 180H186" transform="rotate(-14 174 180)"/><path d="M230 228V132L284 228V132"/></svg></span> <span aria-hidden="true">Counter</span></h2>
     <p class="price reveal">฿1,890</p>
-    <p class="reveal"><button class="pill" type="button" disabled data-th="เร็ว ๆ นี้">Coming soon</button></p>
+    <p class="reveal"><button class="pill" type="button" disabled data-en="Coming soon">เร็ว ๆ นี้</button></p>
   </section>
 
   <section class="band block" id="faq">
     <div class="wrap narrow">
-      <h2 class="center reveal" data-th="คำถามที่พบบ่อย">Questions</h2>
-      <details class="reveal"><summary data-th="เล่นได้กี่คน">How many people can use it?</summary><p data-th="สูงสุด 6 คนต่อหนึ่งเครื่อง โหมด Kingdom ต้องมี 5–6 คน">Up to 6 players on one counter. Kingdom needs 5 or 6.</p></details>
-      <details class="reveal"><summary data-th="ต้องใช้แอปในมือถือไหม">Do I need a phone app?</summary><p data-th="ไม่ต้อง ใช้มือถือแค่ตอนตั้งค่า Wi-Fi เพื่ออัปเดต">No. A phone is only used to set up Wi-Fi for updates.</p></details>
-      <details class="reveal"><summary data-th="มีสายชาร์จมาให้ไหม">Is a charging cable included?</summary><p data-th="ไม่มี ในกล่องมีตัวเครื่องและกล่องพลาสติก ชาร์จด้วยสาย USB-C">No. The box holds the counter and a plastic box. It charges over USB-C.</p></details>
-      <details class="reveal"><summary data-th="สั่งซื้อได้เมื่อไร">When can I order?</summary><p data-th="เร็ว ๆ นี้ ตอนนี้ยังไม่เปิดรับคำสั่งซื้อ">Soon. Ordering is not open yet.</p></details>
+      <h2 class="center reveal" data-en="Questions">คำถามที่พบบ่อย</h2>
+      <details class="reveal"><summary data-en="How many people can use it?">เล่นได้กี่คน</summary><p data-en="Up to 6 players on one counter. Kingdom needs 5 or 6.">สูงสุด 6 คนต่อหนึ่งเครื่อง โหมด Kingdom ต้องมี 5–6 คน</p></details>
+      <details class="reveal"><summary data-en="Do I need a phone app?">ต้องใช้แอปในมือถือไหม</summary><p data-en="No. A phone is only used to set up Wi-Fi for updates.">ไม่ต้อง ใช้มือถือแค่ตอนตั้งค่า Wi-Fi เพื่ออัปเดต</p></details>
+      <details class="reveal"><summary data-en="Is a charging cable included?">มีสายชาร์จมาให้ไหม</summary><p data-en="No. The box holds the counter and a plastic box. It charges over USB-C.">ไม่มี ในกล่องมีตัวเครื่องและกล่องพลาสติก ชาร์จด้วยสาย USB-C</p></details>
+      <details class="reveal"><summary data-en="When can I order?">สั่งซื้อได้เมื่อไร</summary><p data-en="Soon. Ordering is not open yet.">เร็ว ๆ นี้ ตอนนี้ยังไม่เปิดรับคำสั่งซื้อ</p></details>
     </div>
   </section>
 </main>
@@ -145,30 +145,30 @@
     <div class="foot-top">
       <div>
         <a class="logo" href="#top" aria-label="LEN Labs, back to top"><svg viewBox="66 120 228 120" aria-hidden="true"><path d="M76 132V228H118"/><path class="mark" d="M196 132H152V228H196M152 180H186" transform="rotate(-14 174 180)"/><path d="M230 228V132L284 228V132"/></svg></a>
-        <p data-th="ลูกบิดเดียว นับได้ทุกคน">One knob. Every life total.</p>
+        <p data-en="One knob. Every life total.">ลูกบิดเดียว นับได้ทุกคน</p>
       </div>
       <nav aria-label="Footer">
         <div>
-          <h2 data-th="สินค้า">Product</h2>
+          <h2 data-en="Product">สินค้า</h2>
           <ul>
-            <li><a href="#features" data-th="ฟีเจอร์">Features</a></li>
-            <li><a href="#games" data-th="เกม">Games</a></li>
-            <li><a href="#specs" data-th="สเปก">Specs</a></li>
+            <li><a href="#features" data-en="Features">ฟีเจอร์</a></li>
+            <li><a href="#games" data-en="Games">เกม</a></li>
+            <li><a href="#specs" data-en="Specs">สเปก</a></li>
           </ul>
         </div>
         <div>
-          <h2 data-th="ช่วยเหลือ">Help</h2>
+          <h2 data-en="Help">ช่วยเหลือ</h2>
           <ul>
-            <li><a href="#faq" data-th="คำถามที่พบบ่อย">Questions</a></li>
-            <li><a href="#buy" data-th="ราคา">Price</a></li>
-            <li><a href="#top" data-th="กลับขึ้นด้านบน">Back to top</a></li>
+            <li><a href="#faq" data-en="Questions">คำถามที่พบบ่อย</a></li>
+            <li><a href="#buy" data-en="Price">ราคา</a></li>
+            <li><a href="#top" data-en="Back to top">กลับขึ้นด้านบน</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="foot-legal">
       <p>© 2026 LEN Labs</p>
-      <p data-th="ชื่อเกมและเครื่องหมายการค้าเป็นของเจ้าของแต่ละราย LEN Labs ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจากเจ้าของเกมเหล่านั้น ภาพหน้าจออาจเปลี่ยนแปลงได้">Game names and trademarks belong to their owners. LEN Labs is not affiliated with or endorsed by any game publisher. Screens are subject to change.</p>
+      <p data-en="Game names and trademarks belong to their owners. LEN Labs is not affiliated with or endorsed by any game publisher. Screens are subject to change.">ชื่อเกมและเครื่องหมายการค้าเป็นของเจ้าของแต่ละราย LEN Labs ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจากเจ้าของเกมเหล่านั้น ภาพหน้าจออาจเปลี่ยนแปลงได้</p>
     </div>
   </div>
 </footer>

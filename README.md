@@ -5,7 +5,7 @@ repository is checked out as `web/`; paths such as `main/…`, `docs/…` and `t
 
 `public/` is the whole site, static files only (no build step, no server code):
 
-- `index.html`, `style.css`, `app.js`: the one-page product site (English / Thai: Thai text is in `data-th`, give every new text one). The order button is "coming soon".
+- `index.html`, `style.css`, `app.js`: the one-page product site (Thai by default, with an English switch: English text is in `data-en`, give every new text one). The order button is "coming soon".
 - `dial.js`: the scroll section, where scrolling turns the knob of the 3D model and changes player one's life.
 - `img/screen/*.png`: the device screens at 1080 x 1080, drawn by `tools/hires_screens.py` after host simulator
   screenshots (needs the firmware project around this folder, and Python 3 + Pillow). Run it again after a screen changes.
