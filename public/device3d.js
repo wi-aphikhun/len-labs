@@ -30,7 +30,7 @@ function knobRadius(a, y) {
 }
 
 function knobGeometry() {
-  const na = 3000, ny = 120;   // 30 points per cut so the V edges stay sharp
+  const na = 1200, ny = 60;    // 40 points round each cut keeps the V edges sharp, light enough for phones
   const pos = [], nor = [], idx = [];
   const p = (a, y) => { const r = knobRadius(a, y); return [r * Math.sin(a), y, r * Math.cos(a)]; };
   const da = 1e-4, dy = 1e-3;
@@ -213,6 +213,7 @@ export function mount(host, { base = '', still = null } = {}) {
 
   let shown = 0;
   setInterval(() => {
+    if (!visible) return;         // scrolled away: no point drawing
     shown = (shown + 1) % SCREENS.length;
     screenMat.map = textures[shown];
     draw();

@@ -4,7 +4,7 @@ import * as THREE from './vendor/three/three.module.js';
 import { buildModel, addLights } from './device3d.js';
 
 const START = 40, STEPS = 19, DEG_PER_STEP = 5;
-const SIZE = 1080, S = SIZE / 360;          // the screen is drawn at three times the device's 360 px
+const SIZE = 720, S = SIZE / 360;           // the screen is drawn at twice the device's 360 px (quick to upload)
 const rad = d => (d * Math.PI) / 180;
 
 function mountDial(host, pin) {
@@ -28,18 +28,20 @@ function mountDial(host, pin) {
   const texture = new THREE.CanvasTexture(screen);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  texture.generateMipmaps = false;        // repainted while scrolling: skip building the smaller copies each time
+  texture.minFilter = THREE.LinearFilter;
 
   const model = buildModel(new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
   model.rotation.x = Math.PI / 2;
   const tilted = new THREE.Group();
   tilted.add(model);
-  // order YXZ: leant back first, then turned about the upright axis, so player one's row stays level
-  tilted.rotation.set(0.32, -0.42, 0, 'YXZ');
+  // face upright, only turned sideways, so the knob's flutes show and the screen stays level
+  tilted.rotation.y = -0.42;
   scene.add(tilted);
   const knob = model.getObjectByName('knob');
 
   const table = new Image();
-  let shown = null;
+  let shown = null, turned = null;
 
   // the simulator screenshot, with player one's number and ring drawn again over it
   function paint(life) {
@@ -69,12 +71,15 @@ function mountDial(host, pin) {
     texture.needsUpdate = true;
   }
 
-  function draw() {
+  // force: after a resize. Otherwise a scroll that leaves the knob where it was (this section off screen) draws nothing.
+  function draw(force) {
     if (!table.complete || !table.naturalWidth) return;
     const done = Number(pin.dataset.progress) || 0;
     const life = START - Math.round(done * STEPS);
     if (life !== shown) paint(shown = life);
-    knob.rotation.y = rad(done * STEPS * DEG_PER_STEP);   // anticlockwise from the front: counting down
+    const angle = rad(done * STEPS * DEG_PER_STEP);       // anticlockwise from the front: counting down
+    if (angle === turned && force !== true) return;
+    knob.rotation.y = turned = angle;
     renderer.render(scene, camera);
   }
 
@@ -82,7 +87,7 @@ function mountDial(host, pin) {
     const w = host.clientWidth;
     if (!w) return;
     renderer.setSize(w, w, false);
-    draw();
+    draw(true);
   }
 
   table.onload = () => {

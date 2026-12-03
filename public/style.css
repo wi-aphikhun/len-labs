@@ -70,12 +70,13 @@ h3 { font-family: var(--round); font-size: 24px; font-weight: 700; letter-spacin
 .device figcaption { margin-top: 8px; color: var(--grey); font-size: 14px; font-weight: 400; }
 
 /* Pinned knob: .pin is tall, .pin-view stays on screen while it scrolls past */
-.pin { height: 300vh; }
+/* svh: the height with the phone's address bar showing, so nothing jumps while it slides away */
+.pin { height: 300vh; height: 300svh; }
 .pin-view {
-  position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); min-height: 560px;
+  position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 520px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.dial { width: min(520px, 100%, 56vh); aspect-ratio: 1; margin-top: 24px; }
+.dial { width: min(520px, 100%, 56vh); width: min(520px, 100%, 56svh); aspect-ratio: 1; margin-top: 24px; }
 .dial canvas { display: block; width: 100%; height: 100%; }
 .dial img { width: 80%; margin: 10% auto; border-radius: 50%; }
 .dial.ready img { display: none; }
@@ -83,7 +84,7 @@ h3 { font-family: var(--round); font-size: 24px; font-weight: 700; letter-spacin
 
 .shot { width: min(440px, 100%); margin: 64px auto 0; border-radius: 50%; }
 .pair { display: grid; gap: 24px; margin-top: 96px; }
-.pair figure { background: var(--band); border-radius: 24px; padding: 40px 24px; }
+.pair figure { background: #fff; border-radius: 24px; padding: 40px 24px; }
 .pair img { width: min(280px, 100%); margin: 0 auto; border-radius: 50%; }
 figcaption { margin-top: 24px; font-size: 19px; font-weight: 600; }
 
