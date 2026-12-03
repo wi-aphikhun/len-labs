@@ -2,7 +2,7 @@
 """Redraws the device screens shown on the website at three times the device's 360 px, so they stay sharp.
 
 Layout copied from host simulator screenshots (360 x 360); icons and font come from the firmware
-project this repository is checked out in (as web/). Usage: python3 tools/hires_screens.py [out_dir]
+project, expected beside this one as ../tabletop_counter. Usage: python3 tools/hires_screens.py [out_dir]
 """
 import importlib.util
 import math
@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIRMWARE = os.path.abspath(os.path.join(HERE, '../..'))
+FIRMWARE = os.path.abspath(os.path.join(HERE, '../../tabletop_counter'))
 FONT = os.path.join(FIRMWARE, 'managed_components/lvgl__lvgl/scripts/built_in_font/Montserrat-Medium.ttf')
 
 
